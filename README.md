@@ -1,6 +1,6 @@
 # Semantic embedding multiplexing gain via matched signatures and signed user-wise attention
 
-Simulation code, result data, and figures for
+Simulation code and result data for
 
 > K.-H. Lee, H.-H. Choi, and J.-R. Lee, "Semantic Embedding Multiplexing
 > Gain via Matched Signatures and Signed User-Wise Attention," submitted to
@@ -15,16 +15,17 @@ Simulation code, result data, and figures for
   softmax twin, projection attention, trainable linear combiner), losses,
   metrics, and the closed-form MSE expressions of the paper.
 - `code/exp*.py` one script per experiment; `code/replot.py` regenerates
-  every figure from `data/`; `code/fill_tables.py` regenerates every
-  table; `code/summarize.py` prints the key numbers.
+  every figure from `data/`; `code/fill_tables.py` writes every
+  table into `main_TSP.tex` (not included); `code/summarize.py` prints the key numbers.
 - `data/` raw results (CSV/JSON) behind every figure and table, and the
   trained parameters in `data/ckpt/` (GPU training is not bit-reproducible,
   so the released checkpoints are the reported models).
-- `fig/` the figure PDFs of the paper.
+- `fig/` output folder of `code/replot.py`, created on the first run. The
+  figures themselves are not included.
 
 ## Figure and table map
 
-| Paper item | Script | Data | Figure file |
+| Paper item | Script | Data | Figure file written by `replot.py` |
 |---|---|---|---|
 | Fig. 2 closed forms vs Monte Carlo | `exp0_theory.py` | `theory_snr.csv`, `theory_beta.csv`, `theory_asym.csv` | `fig/fig_theory.pdf` |
 | Fig. 3 LMMSE and SC weights | `exp2_snr.py` | `snr_sweep_b{0.3,0.64,0.9}.csv` | `fig/fig_weights.pdf` |
@@ -45,11 +46,13 @@ Simulation code, result data, and figures for
 | Text: receiver design study | `exp_variants.py` | `variants*.json` | |
 | Trained receivers | `exp_train.py` | `ckpt/*.pt` | |
 
-`python3 code/replot.py` regenerates the seven result figures from `data/`
+`python3 code/replot.py` regenerates the seven result figures from `data/` into `fig/`
 (set `SEMA_DEVICE=cpu` on machines without CUDA); every figure is drawn on a
 2.975 in canvas (0.85 column width) with an 8:6 axes box and 8 pt Times text (STIX math). `python3 code/fill_tables.py`
-regenerates the LaTeX source of Tables III to V. `fig/fig1_system.pdf` is the
-system diagram of Fig. 1. The experiments were run on one NVIDIA RTX A4500
+writes the LaTeX source of Tables III to V between the generated-table markers
+of `main_TSP.tex` in the repository root; that file is not included, so the
+script needs a copy of it.
+The system diagram of Fig. 1 is not included. The experiments were run on one NVIDIA RTX A4500
 (CUDA) and the closed-form checks of `exp0_theory.py` on CPU.
 
 ## Requirements and conventions
@@ -68,7 +71,7 @@ Hugging Face datasets and models named in the script on first run.
 
 ## License
 
-MIT for the code (`LICENSE`); result data and figures CC BY 4.0.
+MIT for the code (`LICENSE`); result data CC BY 4.0.
 
 ## Complexity of the compared receivers (Table VI)
 
